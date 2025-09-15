@@ -113,12 +113,84 @@ Berikut adalah tambahan konten yang ada di main.html
 Perlu diperhatikan bahwa product_list disini adalah salah satu attribute yang di-pass saat pemanggilan show_main() melalui konfigurasi pada tahap-tahap selanjutnya.
 
 ### Template-template HTML untuk Product
-
+Kita akan membutuhkan 3 file HTML baru yaitu create_product.html , product_detail.html , dan base.html. 
+Perhatikan bahwa base.html disini adalah template html yang berada di root. Guna base.html disini adalah sebagai base configuration template lain (head meta charset, name, content). Nantinya template create_product.html dan product_detail.html akan dijadikan sebagai block content yang berada dalam base.html.
 
 ### Konfigurasi URL
-### Pembuatan Fungsi Render Products
-### View XML dan JSON
+Dalam urls.py, kita tambahkan beberapa path baru dalam urlpatterns:
+```python
+urlpatterns = [
+    ...
+    path('create_product/', create_product, name='create_product'),
+    path('product/<str:id>/', show_product, name='show_product'),
+    ...
+]```
 
+### Pembuatan Fungsi Render Products
+Dalam views.py kita tambahan dua fungsi baru:
+```python
+def create_product(request):
+    form = ProductForm(request.POST or None)
+
+    if form.is_valid() and request.method == "POST":
+        form.save()
+        return redirect('main:show_main')
+
+    context = {'form': form}
+    return render(request, "create_product.html", context)
+
+def show_product(request, id):
+    product = get_object_or_404(Product, pk=id)
+    product.increment_views()
+
+    context = {
+        'product': product
+    }
+
+    return render(request, "product_detail.html", context)
+```
+create_product() disini akan menerima dua tipe request yaitu GET atau POST. Berdasarkan tipe requestnya, maka keduanya akan dihandle secara berbeda.
+show_product() akan mengambil object product yang sudah dibuat berdasarkan id dan mendisplay detail dari product tersebut.
+
+### View XML dan JSON
+Kita akan membuat akses untuk men-view data object yang sudah di display menggunakan XML dan JSON.
+```python
+def show_xml(request):
+    product_list = Product.objects.all()
+    xml_data = serializers.serialize("xml", product_list)
+    return HttpResponse(xml_data, content_type="application/xml")
+
+def show_json(request):
+    product_list = Product.objects.all()
+    json_data = serializers.serialize("json", product_list)
+    return HttpResponse(json_data, content_type="application/json")
+
+def show_xml_by_id(request, product_id):
+    product_item = get_object_or_404(Product, pk=product_id)
+    xml_data = serializers.serialize("xml", [product_item])
+    return HttpResponse(xml_data, content_type="application/xml")
+
+def show_json_by_id(request, product_id):
+    product_item = get_object_or_404(Product, pk=product_id)
+    json_data = serializers.serialize("json", [product_item])
+    return HttpResponse(json_data, content_type="application/json")
+```
+Disini kita menggunakan HttpResponse dan serializers untuk mengubah object python pada bentuk yang sesuai.
+Empat fungsi ini akan menampilkan representasi data dengan dua fungsi terakhir berguna men-view saat berada dalam detail product.
+
+Lalu terakhir adalah men-set path untuk view XML dan JSON masing-masing.
+```python
+urlpatterns = [
+    ...
+    path('xml/', show_xml, name='show_xml'),
+    path('json/', show_json, name='show_json'),
+    path('xml/<str:product_id>/', show_xml_by_id, name='show_xml_by_id'),
+    path('json/<str:product_id>/', show_json_by_id, name='show_json_by_id'),
+    ...
+]
+```
 
 ## 6. Feedback untuk Asisten Dosen Tutorial 2
 Tidak ada, terimakasih Kak.
+
+## LAMPIRAN POSTMAN
