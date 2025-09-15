@@ -201,11 +201,11 @@ Tidak ada, terimakasih Kak.
 
 ## LAMPIRAN POSTMAN
 ### JSON Main Page
-![JSON Tugas 3 PBP](static/images/jsonTugas3PBP.png)
+![JSON Tugas 3 PBP](https://raw.githubusercontent.com/FalahHadziqul/Egoist-Soccer-Must-Buy/master/static/images/jsonTugas3PBP.png)
 ### XML Main Page
-![XML Tugas 3 PBP](static/images/xmlTugas3PBP.png)
+![XML Tugas 3 PBP](https://raw.githubusercontent.com/FalahHadziqul/Egoist-Soccer-Must-Buy/master/static/images/xmlTugas3PBP.png)
 ### JSON Product Detail Page
-![JSON ID Tugas 3 PBP](static/images/jsonIDTugas3PBP.png)
+![JSON ID Tugas 3 PBP](https://raw.githubusercontent.com/FalahHadziqul/Egoist-Soccer-Must-Buy/master/static/images/jsonIDTugas3PBP.png)
 ### XML Product Detail Page
-![XML ID Tugas 3 PBP](static/images/xmlIDTugas3PBP.png)
+![XML ID Tugas 3 PBP](https://raw.githubusercontent.com/FalahHadziqul/Egoist-Soccer-Must-Buy/master/static/images/xmlIDTugas3PBP.png)
 
