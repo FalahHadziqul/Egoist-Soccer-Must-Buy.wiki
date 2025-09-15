@@ -14,7 +14,25 @@ Hal-hal yang divalidasi seperti memastikan semua fields terisi (bagi yang wajib 
 Jika diliat pada file create_product.html, kita dapat melihat adanya {% csrf_token %} di dalam form element. CSRF merupakan singkatan dari _Cross-Site Request Forgery_, yang merupakan penyerangan cyber seorang exploiter. CSRF bekerja dengan cara orang yang tidak bertanggung jawab akan membuat website dengan tampilan normal. Di dalam website tersebut suatu button atau element interaksi lain dari web akan menimbulkan suatu request (biasanya POST) ke domain lain untuk mereka melakukan eksploitasi jahat seperti penghapusan akun, atau mungkin melakukan pengiriman data kredensial kepada penyerang tersebut. Dari situlah datang csrf_token sebagai layer of defense untuk melawan serangan CSRF. Di belakang form yang telah dibuat, dibuatlah suatu token validasi panjang yang dicocokkan setiap adanya POST request yang datang. Pada user yang memang datang dari domain yang sama, mereka akan secara otomatis menyimpan csrf_token tersebut dalam cookies, data tersebut yang nantinya akan memastikan bahwa user melakukan POST request dalam domain yang sama, dan bukan dari domain lain atau cross-site.
 
 ## 5. Implementasi CheckList
+### Persiapan Forms Product
+Kita siapkan project kita dengan membuat form yang nantinya digunakan untuk membuat suatu product baru. Buatlah forms.py di dalam main App.
+```python
+from django.forms import ModelForm
+from main.models import Product
 
+class ProductForm(ModelForm):
+    class Meta:
+        model = Product
+        fields = ["name", "description", "category", "price", "thumbnail", "is_featured"]
+
+test
+
+
+### Konfigurasi Main Page
+### Template-template HTML untuk Product
+### Konfigurasi URL
+### Pembuatan Fungsi Render Products
+### View XML dan JSON
 
 
 ## 6. Feedback untuk Asisten Dosen Tutorial 2
