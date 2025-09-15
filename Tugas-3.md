@@ -24,12 +24,97 @@ class ProductForm(ModelForm):
     class Meta:
         model = Product
         fields = ["name", "description", "category", "price", "thumbnail", "is_featured"]
+```
+Disini Form kita akan mengambil Product sebagai model dan akan memiliki fields yang tertera.
+Sebagai referensi, isi dari models.py yang digunakan adalah sebagai berikut:
+```python 
+import uuid
+from django.db import models
 
-test
-
+class Product(models.Model):
+    CATEGORY_CHOICES = [
+        ('jersey', 'Jersey'),
+        ('shoes', 'Shoes'),
+        ('socks', 'Socks'),
+        ('gloves', 'Gloves'),
+        ('kPads', 'Knee Pads'),
+    ]
+    
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    name = models.CharField(max_length=50)
+    price = models.PositiveIntegerField(default=0)
+    description = models.TextField()
+    product_views = models.PositiveIntegerField(default=0)
+    thumbnail = models.URLField(blank=True, null=False)
+    category = models.CharField(max_length=20, choices=CATEGORY_CHOICES, default=None)
+    created_at = models.DateTimeField(auto_now_add=True)
+    is_featured = models.BooleanField(default=False)
+  
+    def __str__(self):
+        return self.name
+    
+    @property
+    def is_product_hot(self):
+        return self.product_views > 20
+        
+    def increment_views(self):
+        self.product_views += 1
+        self.save()
+```
 
 ### Konfigurasi Main Page
+Berikut adalah tambahan konten yang ada di main.html
+```html 
+<h1>{{shop_name}}</h1>
+
+<h5>NPM: </h5>
+<p>{{ npm }}</p>
+
+<h5>Name:</h5>
+<p>{{ name }}</p>
+
+<h5>Class:</h5>
+<p>{{ class }}</p>
+
+<a href="{% url 'main:create_product' %}">
+  <button>+ Add product</button>
+</a>
+
+<hr>
+
+{% if not product_list %}
+<p>Belum ada product pada dalam toko {{shop_name}}.</p>
+{% else %}
+
+{% for product in product_list %}
+<div>
+  <h2><a href="{% url 'main:show_product' product.id %}">{{ product.name }}</a></h2>
+    
+  <p><b>{{ product.get_category_display }}</b>{% if product.is_featured %} | 
+    <b>Featured</b>{% endif %}{% if product.is_product_hot %} | 
+    <b>Hot</b>{% endif %} | <i>{{ product.created_at|date:"d M Y H:i" }}</i> 
+    | Views: {{ product.product_views }}</p>
+               
+  {% if product.thumbnail %}
+  <img src="{{ product.thumbnail }}" alt="thumbnail" width="150" height="100">
+  <br />
+  {% endif %}
+  <p>Rp{{ product.price }},00</p>
+  <p>{{ product.description|truncatewords:25 }}...</p>
+    
+  <p><a href="{% url 'main:show_product' product.id %}"><button>Read More</button></a></p>
+</div>
+
+<hr>
+{% endfor %}
+
+{% endif %}
+```
+Perlu diperhatikan bahwa product_list disini adalah salah satu attribute yang di-pass saat pemanggilan show_main() melalui konfigurasi pada tahap-tahap selanjutnya.
+
 ### Template-template HTML untuk Product
+
+
 ### Konfigurasi URL
 ### Pembuatan Fungsi Render Products
 ### View XML dan JSON
